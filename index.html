@@ -2540,7 +2540,7 @@ function later(){if(!LIVE)return;clearTimeout(lT);lT=setTimeout(async()=>{
   if(making||!menu().length)return;making=true;
   try{
     const k=menuKey();
-    if(S.config.menufile?.key!==k){menuC={k:'',p:null};const jpg=await ass.upload(await menuFile('jpg'),{pub:1}),pdf=await ass.upload(await menuFile('pdf'),{pub:1});put('config','menufile',{key:k,jpg:jpg.id,pdf:pdf.id})}
+    if(S.config.menufile?.key!==k||S.config.menufile.look!==2){menuC={k:'',p:null};const jpg=await ass.upload(await menuFile('jpg'),{pub:1}),pdf=await ass.upload(await menuFile('pdf'),{pub:1});put('config','menufile',{look:2,key:k,jpg:jpg.id,pdf:pdf.id})}
     if(LS.catalog)for(const d of dishes()){const kk=d.photo||'art:'+d.name;if(!d.photo||d.jpg?.k===kk)continue;const im=await loadImg(d.photo?await picUrl(d.photo):artUrl(d.name)),c=document.createElement('canvas');c.width=c.height=1000;const g=c.getContext('2d'),w=im.naturalWidth||800,h=im.naturalHeight||600,q=Math.max(1000/w,1000/h);g.drawImage(im,(1000-w*q)/2,(1000-h*q)/2,w*q,h*q);const f=await ass.upload(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88)),{pub:1});const {id:i,...cur}={id:d.id,...S.dishes[d.id]};put('dishes',i,{...cur,jpg:{k:kk,id:f.id}})}
   }catch{}making=false},1500)}
 
