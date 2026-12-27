@@ -2622,6 +2622,7 @@ function bot(p,text,x){
   const mine=()=>orders().filter(o=>o.phone===p),wait=()=>mine().filter(o=>o.st==='waiting').pop();
   const run=()=>{
     if(!per){
+      if(c.step&&/^(hi+|hello+|hey+|menu|order|start|yes|ok|okay|good (morning|afternoon|evening))[\s!.]*$/.test(low))return say(c.step==='flat'?`What is your flat number, ${c.name}?`:`Welcome to ${K()}. Before the menu, please type your name.`);
       if(c.step==='name'&&low){c.name=text.trim().slice(0,40);c.step='flat';return say(`Thank you, ${c.name}. What is your flat number?`)}
       if(c.step==='flat'&&low){per={name:c.name,flat:text.trim().replace(/^flat\s*(no\.?|number)?\s*/i,'').slice(0,20)||text.trim().slice(0,20),phone:p,joined:Date.now()};put('people',p,per);say(`You are signed up. Next time, just say hi.`);return sendMenu()}
       c.step='name';return say(`Welcome to ${K()}. We need two details, only this once.\n\nWhat is your name?`);
