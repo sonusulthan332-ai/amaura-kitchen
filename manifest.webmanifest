@@ -1,0 +1,1 @@
+{"name": "Amaura Kitchen", "short_name": "Kitchen", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f4f5f1", "theme_color": "#f4f5f1", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
