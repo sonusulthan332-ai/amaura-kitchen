@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amaura Kitchen</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#f4f5f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitchen">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-o1uCKZDj7PxVCSj9SNq+M5P7BcDjdygV17WHNmUSZMA=' 'sha256-naLrHt1yWJDj/V49/uxjcIWSAFP/H9NTWS6B1NmSHqU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://nrbrozfzlbvlwudkalae.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#f4f5f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitchen">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,sans-serif;--bg:#f4f5f1;--card:#fff;--ink:#1a211c;--soft:#5d6860;--line:#e3e7e1;--field:#e9ede7;--go:#13794a;--lt:#13794a;--mint:#e2f3e8;--sun:#ffc935;--cream:#fff4d1;--red:#c22f1f;--rose:#fdeae6;--sh:0 1px 2px #1a211c0d,0 4px 14px #1a211c0a}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,.big{line-height:1.2;margin:0;font-weight:700;letter-spacing:-.015em}
-p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,li,span,b{overflow-wrap:anywhere}p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 button,.btn{min-height:52px;border:0;border-radius:14px;padding:10px 18px;background:var(--field);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);text-align:center;transition:transform .08s,filter .12s}
 button:active,.btn:active{transform:scale(.98);filter:brightness(.96)}
 .go{background:var(--go);color:#fff}.sun{background:var(--sun)}.plain{background:none}.red{color:var(--red)}button.red{background:var(--rose)}button.plain.red{background:none}.wide{width:100%}
@@ -63,7 +63,7 @@ details summary{cursor:pointer;font-weight:700;font-size:20px;padding:14px 0}
 .m .qr{width:210px;aspect-ratio:1;max-width:100%;display:block;margin:10px auto 4px;background:#fff;border-radius:8px}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--go);color:var(--go)}
 #send{display:flex;gap:8px;padding:12px 18px;background:var(--card);align-items:center}#send input{margin:0}
 nav{display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -1px 0 var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex-direction:column;gap:3px;background:none;border-radius:0;padding:9px 2px 8px;font-size:14px;letter-spacing:-.01em;min-height:66px;color:var(--soft);position:relative}nav svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--go)}
+nav button{white-space:nowrap;flex-direction:column;gap:3px;background:none;border-radius:0;padding:9px 2px 8px;font-size:14px;letter-spacing:-.01em;min-height:66px;color:var(--soft);position:relative}nav svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--go)}
 nav em{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);color:#fff;border-radius:12px;min-width:22px;font:700 14px/22px var(--f);padding:0 6px}
 @media(min-width:1000px){#app{display:grid;grid-template:auto minmax(0,1fr)/232px minmax(0,1fr)}#note{grid-column:1/-1}#gate{grid-column:1/-1;grid-row:2}main,#chat{grid-column:2;grid-row:2}nav{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:6px;padding:26px 14px;box-shadow:1px 0 0 var(--line)}nav button{flex-direction:row;justify-content:flex-start;gap:14px;font-size:18px;min-height:54px;padding:0 16px;border-radius:14px}nav [aria-current=page]{background:var(--mint)}nav em{position:static;margin-left:auto}}
 dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:94%;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1a211c59}@media(min-width:700px){dialog{margin:auto;border-radius:26px}}
@@ -2383,23 +2383,24 @@ var qrcode = function() {
 }));
 </script><script>/* Connects the dashboard to the Amaura Kitchen server */
 (()=>{
+if(top!==self){document.documentElement.innerHTML='';throw Error('framed')}
 const api='https://nrbrozfzlbvlwudkalae.supabase.co/functions/v1/kitchen';let T='';try{T=localStorage.getItem('fk-t')||sessionStorage.getItem('fk-t')||''}catch{}
-const call=async(p,o={})=>{const r=await fetch(api+p,{...o,headers:{...(T?{Authorization:'Bearer '+T}:{}),...(o.json?{'Content-Type':'application/json'}:{}),...o.headers},...(o.json?{method:'POST',body:JSON.stringify(o.json)}:{})});if(r.status===401){drop();location.reload();throw Error('login')}return r};
+const call=async(p,o={})=>{const r=await fetch(api+p,{signal:AbortSignal.timeout(o.body?90000:25000),...o,headers:{...(T?{Authorization:'Bearer '+T}:{}),...(o.json?{'Content-Type':'application/json'}:{}),...o.headers},...(o.json?{method:'POST',body:JSON.stringify(o.json)}:{})});if(r.status===401){drop();location.reload();throw Error('login')}return r};
 const drop=()=>{T='';try{localStorage.removeItem('fk-t');sessionStorage.removeItem('fk-t')}catch{}};
-const D={},V={},subs=[];let ver=0,on=false,busy=null,fails=0;
+const D={},V={},subs=[];let ver=0,on=false,busy=null,fails=0,live=Date.now(),tick=0;addEventListener('pointerdown',()=>live=Date.now());
 const snap=c=>({docs:Object.entries(D).filter(([k])=>k.startsWith(c+'/')).map(([k,d])=>({id:k.slice(c.length+1),data:()=>d})),metadata:{fromCache:!on}});
-function sync(){return busy||(busy=(async()=>{try{const r=await call('/state?since='+ver);if(!r.ok)throw 0;const x=await r.json(),ch=new Set;for(const [c,i,d,v] of x.docs){const k=c+'/'+i;if((V[k]||0)>=v)continue;V[k]=v;if(d)D[k]=d;else delete D[k];ch.add(c)}ver=Math.max(ver,x.ver);const first=!on;on=true;fails=0;for(const [c,f] of subs)if(first||ch.has(c))f(snap(c))}catch(e){if(++fails===20)for(const [,,e2] of subs)e2()}finally{busy=null}})())}
-setInterval(()=>{if(subs.length&&(!document.hidden||window.KITCHEN.loud))sync()},4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length)sync()});
+function sync(){return busy||(busy=(async()=>{try{const r=await call('/state?since='+ver);if(!r.ok)throw 0;const x=await r.json(),ch=new Set;if(x.docs.length)live=Date.now();for(const [c,i,d,v] of x.docs){const k=c+'/'+i;if((V[k]||0)>=v)continue;V[k]=v;if(d)D[k]=d;else delete D[k];ch.add(c)}ver=Math.max(ver,x.ver);const first=!on;on=true;if(fails>2)window.KITCHEN.net?.(true);fails=0;for(const [c,f] of subs)if(first||ch.has(c))f(snap(c))}catch(e){if(++fails===3&&on)window.KITCHEN.net?.(false);if(fails===20&&!on)for(const [,,e2] of subs)e2()}finally{busy=null}})())}
+setInterval(()=>{tick++;if(Date.now()-live>6e5&&tick%2)return;if(subs.length&&(!document.hidden||window.KITCHEN.loud))sync()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length)sync()});
 const again=c=>subs.forEach(([k,f])=>k===c&&on&&f(snap(c)));
-const wr=async(p,data)=>{const i=p.indexOf('/'),col=p.slice(0,i),id=p.slice(i+1),r=await call('/write',{json:{col,id,data,ver:V[p]||0}});if(!r.ok){await sync();again(col);throw Error('save')}const x=await r.json();if((V[p]||0)<x.ver){V[p]=x.ver;if(data)D[p]=data;else delete D[p]}};
+const wr=async(p,data)=>{const i=p.indexOf('/'),col=p.slice(0,i),id=p.slice(i+1),r=await call('/write',{json:{col,id,data,ver:V[p]||0}});if(!r.ok)throw Error('save');const x=await r.json();if((V[p]||0)<x.ver){V[p]=x.ver;if(data)D[p]=x.data||data;else delete D[p]}};
 const db={collection:c=>({orderBy(){return this},limit(){return this},onSnapshot(f,e){subs.push([c,f,e]);if(on)f(snap(c));else sync()}}),doc:p=>({set:d=>wr(p,d),delete:()=>wr(p,null)})};
 const F={},W={},blank='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#';
 const ready=id=>W[id]||(W[id]=call('/file/'+id).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>F[id]=URL.createObjectURL(b)).catch(e=>{delete W[id];throw e}));
 const file=id=>{if(F[id])return F[id];ready(id).then(u=>document.querySelectorAll('img').forEach(i=>{if(i.src.endsWith('#'+id))i.src=u}),()=>{});return blank+id};
 const assets={upload:async(b,o)=>{const r=await call('/file'+(o?.pub?'?pub=1':''),{method:'POST',body:b,headers:{'Content-Type':b.type}});if(!r.ok)throw 0;const x=await r.json();F[x.id]=URL.createObjectURL(b);W[x.id]=Promise.resolve(F[x.id]);return x}};
 const downloads={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare?.({files:[f]})&&/Mobi|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}};
-window.KITCHEN={sync,file,ready,status:async()=>{const r=await call('/status');if(!r.ok)throw 0;return r.json()},
- login:async(pin,stay,code)=>{const x=await(await call('/login',{json:{pin,stay,code}})).json();if(x.token){T=x.token;try{(stay?localStorage:sessionStorage).setItem('fk-t',T)}catch{}}return x},
+window.KITCHEN={sync,fresh:async c=>{await busy;await sync();again(c)},file,ready,status:async()=>{const r=await call('/status');if(!r.ok)throw 0;return r.json()},
+ login:async(pin,stay,code)=>{const x=await(await call('/login',{json:{pin,stay,code,dev:(()=>{try{return localStorage.getItem('fk-d')||''}catch{return ''}})()}})).json();if(x.dev)try{localStorage.setItem('fk-d',x.dev)}catch{}if(x.token){T=x.token;try{(stay?localStorage:sessionStorage).setItem('fk-t',T)}catch{}}return x},
  logout:async()=>{try{await call('/logout',{json:{}})}finally{drop()}},pin:async(o,n)=>(await call('/pin',{json:{old:o,new:n}})).json(),say:async b=>(await call('/say',{json:b})).json(),keys:async b=>(await call('/keys',{json:b})).json(),totals:async()=>(await call('/totals')).json(),health:async()=>(await call('/health')).json()};
 window.claude={use:async n=>({db,assets,downloads})[n]||null};
 })();
@@ -2421,7 +2422,7 @@ function write(col,i,data){
   if(!db)return;
   const p=col+'/'+i;pend[p]=(pend[p]||0)+1;
   const body=data&&JSON.parse(JSON.stringify(data));
-  chain[p]=(chain[p]||Promise.resolve()).then(()=>body?db.doc(p).set(body):db.doc(p).delete()).then(()=>{if(badSave){badSave=false;note('')}}).catch(()=>{badSave=true;note(LIVE?'That change was not saved. Someone may have just updated it. Look again and retry.':'That last change could not be saved. Check your internet and try again.')}).then(()=>{pend[p]--;LIVE?.sync()});
+  let bad=0;chain[p]=(chain[p]||Promise.resolve()).then(()=>body?db.doc(p).set(body):db.doc(p).delete()).then(()=>{if(badSave){badSave=false;note('')}})  .catch(()=>{if(col==='config'&&i==='menufile')return;bad=1;badSave=true;note(LIVE?'That change was not saved. Someone may have just updated it. Look again and retry.':'That last change could not be saved. Check your internet and try again.')}).then(()=>{pend[p]--;if(LIVE)bad||col==='orders'?LIVE.fresh(col):LIVE.sync()});
 }
 const put=(c,i,d)=>write(c,i,d),del=(c,i)=>write(c,i,null);
 function note(t){$('note').textContent=t||'';$('note').hidden=!t}
@@ -2440,7 +2441,7 @@ async function load(){
     q.onSnapshot(s=>{
       const next={};s.docs.forEach(d=>next[d.id]=JSON.parse(JSON.stringify(d.data())));
       for(const k of new Set([...Object.keys(next),...Object.keys(S[c])]))if(pend[c+'/'+k]>0){if(S[c][k])next[k]=S[c][k];else delete next[k]}
-      if(c==='orders'&&ready&&authed)hear(S.orders,next);
+      if(c==='orders'&&ready&&authed)hear(S.orders,next);if(c==='chats'&&ready&&authed)hearHelp(S.chats,next);
       S[c]=next;
       if(s.metadata?.fromCache!==true)got.add(c);
       if(got.size===COLS.length&&!ready){ready=true;clearTimeout(slow);note('');enter()}
@@ -2461,7 +2462,7 @@ function enter(){
 }
 function gate(){
   const L=LIVE?LS.pin:lock(),nm=LIVE?LS.name||K():K();$('gform').hidden=false;
-  $('gform').innerHTML=`<img class="hero" alt="" src="photos/veg-meals.jpg"><h1>${E(nm)}</h1><p style="margin-top:6px">${L?`Enter your ${PL}-digit PIN to log in.`:`First time here. Choose a ${PL}-digit PIN. You will use it to log in.`}</p>${LIVE&&!L?'<label for="pinc">Setup code<small>'+(setupC?'Filled in from your link.':'From your setup link.')+'</small><input type="password" id="pinc" autocomplete="off" style="letter-spacing:.1em" value="'+E(setupC)+'"></label>':''}<label for="pin1">${L?'PIN':'New PIN'}<input type="password" id="pin1" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label>${L?'':'<label for="pin2">Same PIN again<input type="password" id="pin2" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label>'}<label class="tick" for="stay"><input type="checkbox" id="stay" checked><span>Stay logged in on this phone</span></label><p class="err" id="gerr" role="alert"></p><button class="go wide">Log in</button>`;
+  $('gform').innerHTML=`<img class="hero" alt="" src="photos/veg-meals.jpg"><h1>${E(nm)}</h1><p style="margin-top:6px">${L?`Enter your ${PL}-digit PIN to log in.`:`First time here. Choose a ${PL}-digit PIN. You will use it to log in.`}</p>${LIVE&&!L?'<label for="pinc">Setup code<small>'+(setupC?'Filled in from your link.':'From your setup link.')+'</small><input type="password" id="pinc" autocomplete="off" style="letter-spacing:.1em" value="'+E(setupC)+'"></label>':''}<label for="pin1">${L?'PIN':'New PIN'}<input type="password" id="pin1" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label>${L?'':'<label for="pin2">Same PIN again<input type="password" id="pin2" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label>'}<label class="tick" for="stay"><input type="checkbox" id="stay" checked><span>Stay logged in on this device</span></label><p class="err" id="gerr" role="alert"></p><button class="go wide">Log in</button>`;
 }
 const setupC=(location.hash.match(/^#setup=([\w-]{6,60})$/)||[])[1]||'';
 let tries=0,waitTill=0;
@@ -2561,7 +2562,7 @@ const qrImg=(o)=>cfg().upi?qr(upiLink(o.total,'Order '+o.no)).createDataURL(6,24
 const lines=o=>o.items.map(x=>`${x.qty} x ${x.name}  ${rs(x.qty*x.price)}`).join('\n')+(o.fee?`\nDelivery  ${rs(o.fee)}`:'');
 const menuText=()=>{const m=menu();return !isOpen()?`${K()} is not taking orders right now. Please message again later.`:m.length?`Today's menu from ${K()}\n\n${m.map((d,i)=>`${i+1}. ${d.name}  ${rs(d.price)}`).join('\n')}\n\nReply with the number of the dish you want.`:`Today's menu is not ready yet. Please message again in a while.`};
 const billText=o=>`${K()}\nBill for order ${o.no}\n\n${lines(o)}\n\nTotal: ${rs(o.total)}\n\n${cfg().upi?`Pay by UPI to: ${cfg().upi}\nAmount: ${rs(o.total)}`:'Payment details will follow.'}\n\nAfter paying, please send the payment screenshot here.`;
-const word={waiting:billText,claimed:o=>`Thank you, we got your payment screenshot for order ${o.no}. We will confirm soon.`,paid:o=>`${o.pay==='later'?`Your order ${o.no} is placed. ${rs(o.total)} is added to your account to pay later.`:`Payment received. Your order ${o.no} is placed.`}\n\n${lines(o)}\n\nWe will message you when the food is on the way.`,out:o=>`Your food is on the way to flat ${o.flat}. Order ${o.no}.`,done:o=>`Order ${o.no} is delivered. Enjoy your meal!\n\nHow was the food?`,cancelled:o=>`Order ${o.no} is cancelled.`};
+const word={waiting:billText,claimed:o=>`Thank you, we got your payment screenshot for order ${o.no}. We will confirm soon.`,paid:o=>`${o.pay==='later'?`Your order ${o.no} is placed. ${rs(o.total)} is added to your account to pay later.`:`Payment received. Your order ${o.no} is placed.`}\n\n${lines(o)}\n\nWe will message you when the food is on the way.`,out:o=>`Your food is on the way to flat ${o.flat}. Order ${o.no}.`,done:o=>`Order ${o.no} is delivered. Enjoy your meal!\n\nHow was the food?`,cancelled:o=>`Order ${o.no} is cancelled.${o.refund?` Your ${rs(o.total)} will be returned to you.`:''}`};
 const rateB=[['Very good','Food: very good'],['Okay','Food: okay'],['Not good','Food: not good']];
 const owes=p=>orders().filter(o=>o.phone===p&&o.pay==='later'&&!o.gotAt&&['paid','out','done'].includes(o.st)),owed=p=>owes(p).reduce((n,o)=>n+o.total,0);
 const oDay=t=>new Date(t+198e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -2577,10 +2578,10 @@ const chatOf=p=>JSON.parse(JSON.stringify(S.chats[p]||{phone:p,step:'',cart:[],m
 const saveChat=c=>{c.msgs=c.msgs.slice(-60);put('chats',c.phone,c)};
 function move(i,st,quiet,extra){
   if(!S.orders[i])return;const o={...S.orders[i]},old=o.st,c0=LIVE?null:S.chats[o.phone];
-  if(!({paid:['waiting','claimed'],out:['paid'],done:['out'],cancelled:['waiting','claimed'],claimed:['waiting']})[st]?.includes(old)){toast('This order was already updated.');draw();return}
+  if(!({paid:['waiting','claimed'],out:['paid'],done:['out'],cancelled:['waiting','claimed','paid'],claimed:['waiting']})[st]?.includes(old)){toast('This order was already updated.');draw();return}
   const n={...o,...extra,st,[st+'At']:Date.now()};put('orders',i,n);
   if(c0&&!quiet){const c=chatOf(o.phone);c.msgs.push({t:word[st](n),at:Date.now(),...(st==='done'?{b:rateB}:{})});saveChat(c)}
-  if(!quiet)toast({paid:'Payment verified. Start cooking.',out:'Marked as on the way.',done:'Delivered.',cancelled:'Order cancelled.'}[st]||'Updated.',()=>{put('orders',i,o);if(c0)put('chats',o.phone,c0)},{id:i,...n});
+  if(!quiet)toast({paid:'Payment verified. Start cooking.',out:'Marked as on the way.',done:'Delivered.',cancelled:n.refund?`Order cancelled. Give back ${rs(n.total)}.`:'Order cancelled.'}[st]||'Updated.',()=>{put('orders',i,o);if(c0)put('chats',o.phone,c0)},{id:i,...n});
   return old;
 }
 function toast(t,undo,o){
@@ -2590,35 +2591,44 @@ function toast(t,undo,o){
 }
 
 /* ---- the ordering bot (same rules the live WhatsApp bot will use) ---- */
-const norm=t=>t.toLowerCase().replace(/\b(biryani|briyani|biriani|biryanis|biriyanis)\b/g,'biriyani').replace(/\b(parotta|paratha|parota|barotta)s?\b/g,'porotta').replace(/\b(chappathi|chapathi|chappati)s?\b/g,'chapati').replace(/\bjuices\b/g,'juice');
+const NUM=['one','two','three','four','five','six','seven','eight','nine','ten'],FILL=/^(want|need|please|pls|plate|give|the|order|would|like|can|get|have|with|for|send|also|some|today)$/;
+const norm=t=>t.toLowerCase().replace(/\b(biryani|briyani|biriani|biryanis|biriyanis)\b/g,'biriyani').replace(/\b(parotta|paratha|parota|barotta)s?\b/g,'porotta').replace(/\b(chappathi|chapathi|chappati)s?\b/g,'chapati').replace(/\bjuices\b/g,'juice').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>NUM.indexOf(w)+1);
 function parse(text,m){
   const out=[];
   for(const part of norm(text).split(/,|\+|&|\n|\band\b/).map(s=>s.trim()).filter(Boolean)){
     let g;
     if(g=part.match(/^(\d{1,2})$/)){const d=m[g[1]-1];if(!d)return null;out.push({d,qty:0});continue}
-    if(g=part.match(/^(\d{1,2})\s*[x*×]\s*(\d{1,2})$/)){const d=m[g[1]-1];if(!d||+g[2]<1)return null;out.push({d,qty:+g[2]});continue}
-    const qty=+(part.match(/\d{1,2}/)||[1])[0]||1,ws=part.replace(/\d+/g,' ').split(/[^\p{L}\p{M}]+/u).filter(w=>w.length>2).map(w=>w.replace(/s$/,''));
-    let best=null,bs=0;
-    for(const d of m){const dw=norm(d.name).replace(/\b\d+\s*(pcs|pc|ml|g)?\b/g,' ').trim().split(/[^\p{L}\p{M}]+/u).filter(Boolean).map(w=>w.replace(/s$/,'')),n=dw.filter(w=>ws.includes(w)).length,sc=n?n/dw.length+n:0;if(sc>bs){bs=sc;best=d}}
-    if(!best)return null;out.push({d:best,qty});
+    if(g=part.match(/^(\d{1,2})\s*[x*×]\s*(\d+)$/)){const d=m[g[1]-1];if(!d||+g[2]<1)return null;if(+g[2]>50)out.big=1;out.push({d,qty:+g[2]});continue}
+    const dg=part.match(/\d+/),qty=dg?+dg[0]:1,ws=part.replace(/\d+/g,' ').split(/[^\p{L}\p{M}]+/u).filter(w=>w.length>2).map(w=>w.replace(/s$/,'')).filter(w=>!FILL.test(w));if(qty<1)return null;if(qty>50)out.big=1;
+    let best=null,bs=0,bw=[];
+    for(const d of m){const dw=norm(d.name).replace(/\b\d+\s*(pcs|pc|ml|g)?\b/g,' ').trim().split(/[^\p{L}\p{M}]+/u).filter(Boolean).map(w=>w.replace(/s$/,'')),n=dw.filter(w=>ws.includes(w)).length,sc=n?n/dw.length+n:0;if(sc>bs){bs=sc;best=d;bw=dw}}
+    if(!best)return null;if(!dg&&ws.some(w=>!bw.includes(w)))out.unsure=1;out.push({d:best,qty});
   }
   if(out.length>1)out.forEach(x=>x.qty=x.qty||1);
   return out.length?out:null;
 }
 function bot(p,text,x){
-  const c=chatOf(p),low=text.trim().toLowerCase(),say=(t,x)=>c.msgs.push({t,at:Date.now(),...x});
-  c.msgs.push({me:1,t:text.trim(),at:Date.now(),...(x?.shot?{img:x.shot.id}:{})});
+  let low=text.trim().toLowerCase();const c=chatOf(p),say=(t,x)=>c.msgs.push({t,at:Date.now(),...x});
+  const tap=text.trim().match(/^(dish|qty|cancel):([\w-]+)(?::(\d+))?$/),tapD=tap&&tap[1]!=='cancel'&&S.dishes[tap[2]],prev=c.msgs.length?c.msgs[c.msgs.length-1].at:0;
+  if(prev&&Date.now()-prev>72e5){c.cart=[];if(['qty','confirm'].includes(c.step))c.step='menu'}
+  c.msgs.push({me:1,t:tap?tap[1]==='cancel'?'Cancel order':tap[1]==='qty'?tap[3]+' x '+(tapD?.name||'dish'):tapD?.name||'A dish':text.trim()||(x?.shot?.none?'(picture)':''),at:Date.now(),...(x?.shot?.id?{img:x.shot.id}:{})});
   let per=S.people[p];
   const lastO=()=>orders().filter(o=>o.phone===p&&o.st!=='cancelled').pop();
   const sendMenu=()=>{c.step='menu';c.cart=[];const m=menu();c.list=m.map(d=>d.id);if(!isOpen()||!m.length)return say(menuText());say(menuText(),{pic:1});say('Tap View menu to see the photos and add dishes to your cart. You can also type your order, like "2 '+m[0].name.toLowerCase()+'".',{cat:1,b:[...(lastO()?[['Same as last time','Same as last time']]:[]),['Send menu as PDF','Send menu as PDF']]})};
+  const human=q=>{c.step='human';c.help=Date.now();if(!q)say(`Okay. Please type your message. The kitchen will read it and reply here.\n\nTo see the menu again, type menu.`)};
+  const big=()=>say('For more than 50 plates, please talk to the kitchen first.',{b:[['Talk to kitchen','Talk to kitchen'],['See menu','Menu']]});
   const place=items=>{
+    if(!items.length){say('Your cart is empty. Please choose again.');return sendMenu()}
+    const un=mine().filter(o=>o.st==='waiting');if(un.length>2){const o=un[un.length-1];return say(`You already have ${un.length} unpaid orders. Please pay or cancel one first.`,{b:[[`Cancel order ${o.no}`,'cancel:'+o.id]]})}
     for(const x of items){const d=dishes().find(d=>d.id===x.id&&d.on);if(!d||left(d)<x.qty){say(d&&left(d)>0?`Sorry, only ${left(d)} ${x.name} left now. Please order again.`:`Sorry, ${x.name} just sold out. Here is what we have now.`);return sendMenu()}}
-    const o=newOrder(p,items);c.cart=[];c.step='';say(billText(o),{bill:o.id,b:[['Send payment screenshot','@shot'],['Cancel order','Cancel order']]});
+    const now=items.map(x=>{const d=S.dishes[x.id];return {...x,name:d.name,price:d.price}});if(!x?.items&&now.some((n,k)=>n.price!==items[k].price)){c.cart=now;say('A price has changed. Please check your order again.');return showCart()}items=now;
+    const o=newOrder(p,items);c.cart=[];c.step='';say(billText(o),{bill:o.id,b:[['Send payment screenshot','@shot'],['Cancel order','cancel:'+o.id]]});
   };
   const attach=(oid,shot)=>{const o=S.orders[oid];put('orders',oid,{...o,st:'claimed',claimedAt:Date.now(),said:true,shot,read:null,utr:''});c.step='';c.shot=null;say(word.claimed(o))};
   const cartLines=()=>c.cart.map(x=>`${x.qty} x ${x.name}  ${rs(x.qty*x.price)}`).join('\n')+(fee()?`\nDelivery  ${rs(fee())}`:'');
   const showCart=()=>{c.step='confirm';say(`Your order\n\n${cartLines()}\n\nTotal: ${rs(c.cart.reduce((n,x)=>n+x.qty*x.price,fee()))}`,{b:[['Place order','Place order'],['Add more','Add more'],['Cancel','Cancel']]})};
   const add=(d,q)=>{const L=left(d),h=c.cart.find(x=>x.id===d.id),have=h?h.qty:0;if(have+q>L){say(`Only ${L} ${d.name} left today. How many would you like?`);c.step='qty';c.pick=d.id;c.cart=c.cart.filter(x=>x.id!==d.id);return false}if(h)h.qty+=q;else c.cart.push({id:d.id,name:d.name,price:d.price,qty:q});return true};
+  const ask=d=>{c.pick=d.id;c.step='qty';say(`${d.name}, ${rs(d.price)}. How many? You can type any number.`,{b:[1,2,3].map(n=>[String(n),`qty:${d.id}:${n}`])})};
   const mine=()=>orders().filter(o=>o.phone===p),wait=()=>mine().filter(o=>o.st==='waiting').pop();
   const run=()=>{
     if(!per){
@@ -2632,9 +2642,16 @@ function bot(p,text,x){
       if(w.length===1)return attach(w[0].id,x.shot);
       if(w.length>1){c.shot=x.shot;c.step='which';return say('Which order is this payment for?',{b:w.slice(-3).map(o=>[`Order ${o.no}, ${rs(o.total)}`,'Order '+o.no])})}
       if(k)return attach(k.id,x.shot);
+      const z=mine().filter(o=>o.st==='cancelled'&&o.auto&&Date.now()-o.at<7*864e5).pop();if(z)return attach(z.id,x.shot);
+      if(c.step==='human'){c.help=Date.now();return}
       if(owed(p)){put('people',p,{...per,dueShot:x.shot});return say(`Thank you, we got your payment screenshot for your account. We will confirm soon.`)}
       return say('Thank you, but you have no unpaid order right now. Say hi to see the menu.');
     }
+    if(tap?.[1]==='cancel'){const o=S.orders[tap[2]];if(!o||o.phone!==p)return sendMenu();if(o.st==='waiting'){move(tap[2],'cancelled',true);c.step='';return say(word.cancelled(o))}return say(o.st==='cancelled'?`Order ${o.no} is already cancelled.`:o.st==='done'?`Order ${o.no} was already delivered.`:`Order ${o.no} is already with the kitchen, so it cannot be cancelled here.`,o.st==='cancelled'?{}:{b:[['Talk to kitchen','Talk to kitchen']]})}
+    if(/^(talk to kitchen|help|human|complaint)$/.test(low))return human();
+    if(c.step==='human'&&!tap&&low&&!x?.items&&!/^(hi+|hello+|hey+|menu|order|see menu|place order)[\s!.]*$/.test(low))return human(1);
+    if(c.step==='reflat'&&low&&!/^(hi+|hello+|hey+|menu|order|cancel)[\s!.]*$/.test(low)){const f=text.trim().replace(/^flat\s*(no\.?|number)?\s*/i,'').slice(0,20)||text.trim().slice(0,20);per={...per,flat:f};put('people',p,per);c.step='';return say(`Saved. Your flat is now ${f}.`,{b:[['See menu','Menu']]})}
+    if(/\b(change|new|wrong|update)\b.*\b(flat|address)\b/.test(low)){c.step='reflat';return say(`Your flat is ${per.flat} now. What is your new flat number?`)}
     if(/^food: /.test(low)){const o=mine().filter(o=>o.st==='done').pop();if(o){const v=/very good/.test(low)?3:/not good/.test(low)?1:2;put('orders',o.id,{...S.orders[o.id],rate:v});if(v===1){c.step='why';c.rated=o.id;return say('Sorry about that. Please type what went wrong, so we can fix it.')}c.step='';return say(v===3?'Thank you! So happy you liked it.':'Thank you for telling us.')}}
     if(c.step==='why'&&low&&!/^(hi|hello|hey|menu|order|cancel)\b/.test(low)){const o=S.orders[c.rated];c.step='';if(o){put('orders',c.rated,{...o,why:text.trim().slice(0,200)});return say('Thank you. We will read this and do better.')}}
     if(/\b(balance|owe|my account|my dues?)\b/.test(low))return say(owed(p)?dueText(p):'Your account is clear. You have nothing to pay.');
@@ -2643,22 +2660,28 @@ function bot(p,text,x){
     if(/\bpdf\b/.test(low)&&isOpen()&&menu().length)return say("Today's menu.pdf",{pdf:1,cat:1});
     if(/same as last|last time|repeat|same again/.test(low)&&isOpen()){const l=lastO();if(l){const it=l.items.map(i=>{const d=dishes().find(d=>d.id===i.id&&d.on);return d&&left(d)>=i.qty?{id:d.id,name:d.name,price:d.price,qty:i.qty}:null});if(it.every(Boolean)){c.cart=it;return showCart()}say('Some of those dishes are not on the menu today.')}return sendMenu()}
     if(/\bpaid\b|payment done/.test(low)&&!/not paid|unpaid/.test(low)){const w=mine().filter(o=>o.st==='waiting'),k=mine().filter(o=>o.st==='claimed').pop();if(w.length){if(w.length===1){const {id:i,...o}=w[0];put('orders',i,{...o,said:true})}c.step='';return say('Thank you. Please send the payment screenshot so we can check it.',{b:[['Send payment screenshot','@shot']]})}if(k)return say(word.claimed(k))}
-    if(/^cancel/.test(low)){const o=wait();if(o&&(/order/.test(low)||!['menu','qty','confirm'].includes(c.step))){move(o.id,'cancelled',true);c.step='';return say(word.cancelled(o))}c.cart=[];c.step='';return say('No problem, nothing was ordered. Say hi to see the menu.')}
+    if(/^cancel/.test(low)){const o=wait();if(o&&c.cart.length&&['menu','qty','confirm'].includes(c.step)){c.cart=[];c.step='';return say(`Your cart is cleared. Order ${o.no} for ${rs(o.total)} is still waiting for payment.`,{b:[[`Cancel order ${o.no}`,'cancel:'+o.id],['See menu','Menu']]})}if(o&&(/order/.test(low)||!['menu','qty','confirm'].includes(c.step))){move(o.id,'cancelled',true);c.step='';return say(word.cancelled(o))}c.cart=[];c.step='';const k=mine().filter(o=>['claimed','paid','out'].includes(o.st)).pop();if(k&&/order/.test(low))return say(`Order ${k.no} is already with the kitchen, so it cannot be cancelled here.`,{b:[['Talk to kitchen','Talk to kitchen']]});return say('No problem, nothing was ordered. Say hi to see the menu.')}
     if(/where|status/.test(low)){const o=mine().filter(o=>o.st!=='cancelled').pop();if(o)return say({waiting:`Order ${o.no} is waiting for your payment of ${rs(o.total)}.`,claimed:word.claimed(o),paid:`Order ${o.no} is being prepared.`,out:word.out(o),done:word.done(o)}[o.st])}
     if(!isOpen()){c.step='';return say(menuText())}
+    if(!['menu','confirm','qty'].includes(c.step))c.cart=[];
+    if(tap){const d=dishes().find(d=>d.id===tap[2]&&d.on&&left(d)>0);if(!d){say(`Sorry, ${tapD?.name||'that dish'} is not on the menu now.`);const k=c.cart;sendMenu();c.cart=k;return}if(tap[1]==='qty'){if(+tap[3]>50)return big();if(add(d,+tap[3]))showCart();return}return ask(d)}
     if(c.step==='confirm'){
-      if(/place|^yes|^ok|confirm/.test(low)){
-        return place(c.cart);
-      }
-      if(/add|more/.test(low)){const keep=c.cart;sendMenu();c.cart=keep;return}
+      if(/^(no|nope|stop|not now)\b/.test(low)){c.cart=[];c.step='';return say('No problem, nothing was ordered. Say hi to see the menu.')}
+      if(/^(place|yes|ok|okay|confirm)\b/.test(low))return place(c.cart);
+      if(/^(add|more)\b/.test(low)){const keep=c.cart;sendMenu();c.cart=keep;return}
     }
+    if(/^place order$/.test(low)){const o=wait();if(o&&Date.now()-o.at<36e5)return say(`Order ${o.no} is already placed. Please pay ${rs(o.total)} and send the screenshot here.`)}
+    if(c.step==='qty'&&/^\d+$/.test(norm(low))){const q=+norm(low);if(q>50)return big();if(q<1)return say('Please type how many you want, like 1 or 2.');low=String(q)}
     if(c.step==='qty'&&/^\d{1,2}$/.test(low)&&+low>0){const d=dishes().find(d=>d.id===c.pick);if(d&&d.on){if(add(d,+low))showCart();return}}
-    if(['menu','confirm','qty'].includes(c.step)&&low){
-      const byId=(c.list||[]).map(i=>{const d=dishes().find(d=>d.id===i);return d&&d.on&&left(d)>0?d:null}),names=byId.filter(Boolean);
+    if(low&&(['menu','confirm','qty'].includes(c.step)||/\p{L}/u.test(low))){
+      const byId=(c.list||menu().map(d=>d.id)).map(i=>{const d=dishes().find(d=>d.id===i);return d&&d.on&&left(d)>0?d:null}),names=menu();
       const r=/^[\d\sx*×,+&]+$/.test(low)?parse(low,byId):parse(low,names);
-      if(r){if(r.length===1&&!r[0].qty){c.pick=r[0].d.id;c.step='qty';return say(`${r[0].d.name}, ${rs(r[0].d.price)}. How many?`,{b:[['1','1'],['2','2'],['3','3']]})}for(const x of r)if(!add(x.d,x.qty))return;return showCart()}
-      if(/^\d/.test(low))say('That number is not on the menu.');
+      if(r?.big)return big();
+      if(r&&!r.unsure){if(r.length===1&&!r[0].qty)return ask(r[0].d);if(c.step==='confirm')c.cart=c.cart.filter(y=>!r.some(z=>z.d.id===y.id));for(const x of r)if(!add(x.d,x.qty))return;return showCart()}
+      if(/^[\d\sx*×,+&]+$/.test(low)){say('That number is not on the menu.');const k=c.cart;sendMenu();c.cart=k;return}
     }
+    if(low&&!/^(hi+|hii+|hello+|helo|hey+|menu|see menu|order|start|food|namaste|namaskaram|vanakkam|salam|assalamu alaikum|good (morning|afternoon|evening|night)|place order|add more|thanks|thank you|ok|okay)\b/.test(low))return say('Sorry, I did not understand that. You can see the menu, or talk to the kitchen.',{b:[['See menu','Menu'],['Talk to kitchen','Talk to kitchen']]});
+    if(/^(thanks|thank you|ok|okay)\b/.test(low)){c.step=c.step==='menu'?'menu':'';return say('You are welcome. Say hi any time to see the menu.')}
     const keep=c.cart;sendMenu();c.cart=keep;
   };
   run();saveChat(c);
@@ -2668,20 +2691,22 @@ function bot(p,text,x){
 const I={money:'<path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/>',orders:'<path d="M5 4h14v17l-3-2-2 2-2-2-2 2-2-2-3 2zM9 9h6M9 13h6"/>',menu:'<path d="M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',chats:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',setup:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const N=[['orders','Orders'],['menu','Menu'],['money','Accounts'],['people','Customers'],LIVE?['chats','Chats']:['chat','Test chat']];
 function card(o){
-  const ago=new Date(o.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  const ago=(dayOf(o.at)===dayOf(Date.now())?'':oDay(o.at)+', ')+new Date(o.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
   const pay=o.st==='claimed'||o.st==='waiting',cl=o.st==='claimed',dup=cl&&dupes(o.id,o.utr).find(x=>x[0]),i=E(o.id);
   const main=cl?(dup?`<div class="warn" style="margin:0 0 10px">${E(dup[1])}</div><button class="sun wide" data-a="check" data-i="${i}">Look at this payment</button>`:`<button class="go wide" data-a="verify" data-i="${i}">Payment verified</button><button class="red wide" style="margin-top:10px" data-a="nopay" data-i="${i}">Payment not received</button>`):o.st==='waiting'?`<button class="wide" data-a="check" data-i="${i}">Paid another way</button>`:`<button class="go wide" data-a="mv" data-i="${i}" data-s="${o.st==='paid'?'out':'done'}">${o.st==='paid'?'Food is on the way':'Delivered'}</button>`;
-  return `<article class="card ${cl?'due':''}"><div class="row"><h3 class="grow">Flat ${E(o.flat)}</h3><span class="big">${rs(o.total)}</span></div><p class="hint">${E(o.name)}, order ${E(o.no)}, ${E(ago)}</p>${pay?`<span class="pill ${cl?'y':''}">${cl?'Screenshot received':o.said?'Says paid, no screenshot yet':'Waiting for payment'}</span>`:''}${S.people[o.phone]?.note?`<p class="memo">${E(S.people[o.phone].note)}</p>`:''}${o.pay==='later'&&!o.gotAt?'<p class="memo">Will pay later</p>':''}<div class="split"><ul>${o.items.map(x=>`<li><b>${E(x.qty)}</b>${E(x.name)}</li>`).join('')}</ul>${pay&&o.shot?`<button class="shot" data-a="check" data-i="${i}" aria-label="Make the payment screenshot bigger"><img alt="" src="${E(blobUrl(o.shot.id))}"></button>`:''}</div>${main}${o.waErr?'<div class="warn">The last WhatsApp message did not reach them. Please call or message them.</div>':''}<div class="acts mini"><button data-a="talk" data-i="${E(o.phone)}">Chat</button><button data-a="bill" data-i="${i}">Bill</button>${pay?`<button class="red" data-a="mv" data-i="${i}" data-s="cancelled">Cancel</button>`:''}</div></article>`;
+  return `<article class="card ${cl?'due':''}"><div class="row"><h3 class="grow">Flat ${E(o.flat)}</h3><span class="big">${rs(o.total)}</span></div><p class="hint">${E(o.name)}, order ${E(o.no)}, ${E(ago)}</p>${pay?`<span class="pill ${cl?'y':''}">${cl?'Screenshot received':o.said?'Says paid, no screenshot yet':'Waiting for payment'}</span>`:''}${S.people[o.phone]?.note?`<p class="memo">${E(S.people[o.phone].note)}</p>`:''}${o.pay==='later'&&!o.gotAt?'<p class="memo">Will pay later</p>':''}<div class="split"><ul>${o.items.map(x=>`<li><b>${E(x.qty)}</b>${E(x.name)}</li>`).join('')}</ul>${pay&&o.shot?`<button class="shot" data-a="check" data-i="${i}" aria-label="Make the payment screenshot bigger"><img alt="" src="${E(blobUrl(o.shot.id))}"></button>`:''}</div>${main}${o.waErr?'<div class="warn">The last WhatsApp message did not reach them. Please call or message them.</div>':''}<div class="acts mini"><button data-a="talk" data-i="${E(o.phone)}">Chat</button><button data-a="bill" data-i="${i}">Bill</button>${pay?`<button class="red" data-a="mv" data-i="${i}" data-s="cancelled">Cancel</button>`:o.st==='paid'?`<button class="red" data-a="refund" data-i="${i}">Cancel</button>`:''}</div></article>`;
 }
+const waWhy=t=>/locked|disabled|restrict/i.test(t)?'WhatsApp messages are not going out. Meta has locked the WhatsApp account. <a href="https://business.facebook.com/business-support-home" target="_blank" rel="noopener">Ask Meta for a review</a>. Until then, please call your customers.':/token|session has expired|oauth/i.test(t)?'WhatsApp messages are not going out. The access token has ended. Open Settings and paste a new one under Connect WhatsApp.':/allowed list/i.test(t)?'A WhatsApp reply was blocked because that number is not on the test list in Meta.':'A WhatsApp message did not go out: '+E(t);
 const flatSort=(a,b)=>String(a.flat).localeCompare(String(b.flat),'en',{numeric:true});
 const sect=(t,l,no,k,top='')=>`<section class="${k}"><h2>${t}${l.length?` (${l.length})`:''}</h2>${top}${l.map(card).join('')||`<p class="none">${no}</p>`}</section>`;
 const bub=m=>m.map(x=>`<div class="m ${x.me?'me':''}">${x.img?`<img class="pic" alt="Picture from customer" src="${E(blobUrl(x.img))}">`:''}${E(x.t)}</div>`).join('');
 const V={
- chats(){const l=Object.entries(S.chats).map(([p,c])=>({p,c,m:(c.msgs||[])[c.msgs.length-1]})).filter(x=>x.m).sort((a,b)=>b.m.at-a.m.at);return `<h2>Chats</h2>${l.map(x=>`<div class="item"><button class="t" data-a="talk" data-i="${E(x.p)}"><h3>${E(S.people[x.p]?`Flat ${S.people[x.p].flat}, ${S.people[x.p].name}`:showP(x.p))}</h3><span class="hint">${x.m.me?'':'You: '}${E(x.m.t.slice(0,60)||'Picture')}</span></button></div>`).join('')||'<p class="none">WhatsApp messages from your customers will show here.</p>'}`},
+ chats(){const l=Object.entries(S.chats).map(([p,c])=>({p,c,m:(c.msgs||[])[c.msgs.length-1]})).filter(x=>x.m).sort((a,b)=>!!b.c.help-!!a.c.help||b.m.at-a.m.at);return `<h2>Chats</h2>${l.map(x=>`<div class="item"><button class="t" data-a="talk" data-i="${E(x.p)}"><h3>${E(S.people[x.p]?`Flat ${S.people[x.p].flat}, ${S.people[x.p].name}`:showP(x.p))}</h3>${x.c.help?'<span class="pill y" style="margin:4px 0">Wants a reply</span>':''}<span class="hint">${x.m.me?'':'You: '}${E(x.m.t.slice(0,60)||'Picture')}</span></button></div>`).join('')||'<p class="none">WhatsApp messages from your customers will show here.</p>'}`},
  orders(){
   const live=orders().filter(o=>!['done','cancelled'].includes(o.st)),by=(...s)=>live.filter(o=>s.includes(o.st)),fin=today().filter(o=>['done','cancelled'].includes(o.st));
   const todo=[!cfg().upi&&['Add your UPI ID','The QR on every bill is made from it.','setup','Add UPI ID'],!dishes().length&&['Put in your menu','Dish names and prices.','menu','Add dishes'],!LIVE&&!Object.keys(S.people).length&&['Try an order yourself','Use your own number in the test chat.','chat','Open test chat']].filter(Boolean);
-  return (todo.length?`<h2>Get started</h2><ol class="steps">${todo.map((t,i)=>`<li class="row"><div class="grow"><h3>${t[0]}</h3><p class="hint">${t[1]}</p></div><button class="${i?'':'go'}" data-a="tab" data-i="${t[2]}">${t[3]}</button></li>`).join('')}</ol>`:'')+
+  const wa=LIVE&&S.config.wa,wx=wa?.err&&Date.now()-wa.at<864e5?`<div class="warn" style="margin:0 0 18px">${waWhy(wa.err)}</div>`:'';
+  return wx+(todo.length?`<h2>Get started</h2><ol class="steps">${todo.map((t,i)=>`<li class="row"><div class="grow"><h3>${t[0]}</h3><p class="hint">${t[1]}</p></div><button class="${i?'':'go'}" data-a="tab" data-i="${t[2]}">${t[3]}</button></li>`).join('')}</ol>`:'')+
   `<div class="tabs">${[['pay','Payment',by('claimed','waiting')],['cook','Cook',by('paid')],['send','Deliver',by('out')]].map(([k,t,l])=>`<button data-a="stage" data-i="${k}" aria-pressed="${stage===k}"><b>${l.length}</b>${t}</button>`).join('')}</div><div class="cols" data-s="${stage}">${sect('Check payment',by('claimed','waiting').sort((a,b)=>(b.st==='claimed')-(a.st==='claimed')),'No payments to check.','pay')}${sect('Cook',by('paid'),'Nothing to cook yet.','cook',by('paid').length?'<button class="wide" data-a="kitchen" style="margin-bottom:12px">Open kitchen screen</button>':'')}${sect('On the way',by('out').sort(flatSort),'No food out for delivery.','send')}</div><button class="wide" data-a="neworder" style="margin:6px 0 14px;max-width:640px">Write an order for someone</button>${fin.length?`<details><summary>Finished today (${fin.length})</summary>${fin.map(o=>`<div class="item"><div class="grow" style="flex:1"><h3>Flat ${E(o.flat)}, ${E(o.name)}</h3><p class="hint">${E(o.items.map(x=>x.qty+' '+x.name).join(', '))}</p></div><b>${o.st==='done'?rs(o.total)+(o.rate?`<span class="hint">${['','Not good','Okay','Very good'][o.rate]}</span>`:''):'Cancelled'}</b></div>`).join('')}</details>`:''}`;
  },
  menu(){const d=dishes();return `<div class="row"><h2 class="grow">Today's menu</h2><button class="go" data-a="dish">Add dish</button></div><p class="hint">Switch on what you are cooking today. Tap a dish to change it.</p><div style="height:14px"></div>${plan()}${d.map(x=>`<div class="item">${img(x)}<button class="t" data-a="dish" data-i="${E(x.id)}"><h3><span class="dot ${x.veg?'':'n'}" role="img" aria-label="${x.veg?'Veg':'Non-veg'}"></span>${E(x.name)}</h3><span class="hint">${rs(x.price)}${x.limit?(left(x)?`, ${left(x)} of ${E(x.limit)} plates left`:', sold out today'):''}</span></button><button class="sw" role="switch" aria-checked="${!!x.on}" aria-label="${E(x.name)} today" data-a="on" data-i="${E(x.id)}"><i></i></button></div>`).join('')||`<p class="none" style="padding-top:16px">No dishes yet.</p><button class="wide" data-a="sample">Fill in a sample menu to try</button>`}${menu().length?`<button class="go wide" style="margin-top:18px" data-a="menupic">Menu picture and PDF</button><a class="btn wide" style="margin-top:10px" target="_blank" rel="noopener" href="${E('https://wa.me/?text='+encodeURIComponent(menuText()))}">Share menu text on WhatsApp</a>`:''}`},
@@ -2690,7 +2715,7 @@ const V={
 };
 function draw(){
   const c=cfg(),chat=tab==='chat',on=ready&&authed;$('gate').hidden=on;$('nav').hidden=!on;if(!on){$('main').hidden=$('chat').hidden=true;return}
-  $('nav').innerHTML=N.map(([k,t])=>{const n=k==='orders'?orders().filter(o=>o.st==='claimed').length:0;return `<button data-a="tab" data-i="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${t}${n?`<em aria-label="${n} to check">${n}</em>`:''}</button>`}).join('');
+  $('nav').innerHTML=N.map(([k,t])=>{const n=k==='orders'?orders().filter(o=>o.st==='claimed').length:k==='chats'?Object.values(S.chats).filter(c=>c.help).length:0;return `<button data-a="tab" data-i="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${t}${n?`<em aria-label="${n} waiting">${n}</em>`:''}</button>`}).join('');
   $('main').hidden=chat;$('chat').hidden=!chat;
   $('kname').textContent=K();$('hday').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'});$('open').setAttribute('aria-checked',isOpen());$('opent').textContent=isOpen()?'Open':'Closed';
   if(!ready)return;
@@ -2712,8 +2737,8 @@ async function connect(){
     else{['y-sec','y-ph','y-tok'].forEach(i=>$(i).value='');const nm={WA_APP_SECRET:'App secret',WA_PHONE_ID:'Phone number ID',WA_TOKEN:'Access token'};
       if(x.missing)e.textContent='Saved. Still needed: '+x.missing.map(k=>nm[k]||k).join(', ')+'.';
       else if(x.done)$('kman').innerHTML='<div class="good">Connected. Send hi from your WhatsApp to the test number.</div>';
-      else if(x.step==='number')e.textContent='Saved, but Meta refused the token or the Phone number ID: '+x.error;
-      else if(x.step==='app')e.textContent='Saved, but Meta refused the app secret: '+x.error;
+      else if(x.step==='number')e.textContent=(x.kept?'Not changed. Meta refused the token or the Phone number ID: ':'Saved, but Meta refused the token or the Phone number ID: ')+x.error;
+      else if(x.step==='app')e.textContent=(x.kept?'Not changed. Meta refused the app secret: ':'Saved, but Meta refused the app secret: ')+x.error;
       else{const h=await LIVE.health();$('kman').innerHTML=`<div class="warn">${x.step==='account'?'Almost done. In Meta, open Configuration and check that messages is switched on.':'The keys work. One step must be done in Meta: open Configuration and paste these two.'}<br>${E(x.error)}</div><label for="y-url">Callback URL<input id="y-url" readonly value="${E(h.hook)}"></label><label for="y-ver">Verify token<input id="y-ver" readonly value="${E(h.verify)}"></label>`}
       await health()}
   }catch{if($('kerr'))$('kerr').textContent='Could not connect. Check your internet and try again.'}
@@ -2744,9 +2769,10 @@ function openSheet(kind,arg){
   sheet={kind,arg};let h='';
   if(kind==='dish'){const d=S.dishes[arg]||{veg:true,on:true};photo=d.photo||null;h=X(arg?'Change dish':'Add dish')+`<form data-f="dish"><div class="row" style="margin-top:14px"><span id="dpic">${img(d)}</span>${ass||!db?`<label class="btn file grow">${d.photo?'Change photo':'Add photo'}<input type="file" id="f-photo" accept="image/*"></label>`:''}</div><label for="d-name">Dish name<input id="d-name" maxlength="50" value="${E(d.name)}"></label><label for="d-price">Price in rupees<input id="d-price" inputmode="numeric" value="${E(d.price)}"></label><label for="d-limit">Plates today<small>Leave empty if there is no limit.</small><input id="d-limit" inputmode="numeric" value="${E(d.limit||'')}"></label><label class="row" for="d-veg" style="min-height:48px"><input type="checkbox" id="d-veg" style="width:28px;min-height:28px;height:28px;flex:none" ${d.veg?'checked':''}><span>Vegetarian</span></label><p class="err" id="ferr" role="alert"></p><button class="go wide">Save dish</button>${arg?`<button type="button" class="plain red wide" data-a="deldish" data-i="${E(arg)}">Delete dish</button>`:''}</form>`}
   if(kind==='person'){const p=S.people[arg]||{};h=X('Customer')+`<form data-f="person"><label for="p-name">Name<input id="p-name" maxlength="40" value="${E(p.name)}"></label><label for="p-flat">Flat number<input id="p-flat" maxlength="20" value="${E(p.flat)}"></label><label for="p-note">Note<small>Shows on every order. Like "less spicy" or "no egg".</small><input id="p-note" maxlength="80" value="${E(p.note)}"></label><p class="err" id="ferr" role="alert"></p><button class="go wide">Save</button><button type="button" class="plain red wide" data-a="delper" data-i="${E(arg)}">Remove customer</button></form>${past(arg)}`}
-  if(kind==='talk'){const p=S.people[arg];h=X(E(p?p.name+', flat '+p.flat:showP(arg)))+`<div id="tmsgs" style="display:flex;flex-direction:column;gap:8px;background:var(--field);border-radius:14px;padding:12px;margin:14px 0;max-height:52vh;overflow-y:auto"></div><form data-f="talk" class="row"><input id="t-say" class="grow" autocomplete="off" aria-label="Message" placeholder="Type a message"><button class="go">Send</button></form><p class="err" id="ferr" role="alert"></p>`}
+  if(kind==='talk'){const p=S.people[arg];h=X(E(p?p.name+', flat '+p.flat:showP(arg)))+`<div id="tmsgs" style="display:flex;flex-direction:column;gap:8px;background:var(--field);border-radius:14px;padding:12px;margin:14px 0;max-height:52vh;overflow-y:auto"></div><form data-f="talk" class="row"><input id="t-say" class="grow" autocomplete="off" aria-label="Message" placeholder="Type a message"><button class="go">Send</button></form><p class="err" id="ferr" role="alert"></p>${LIVE&&S.chats[arg]?.step==='human'?`<p class="hint">The bot is quiet in this chat so you can talk.</p><button class="wide" style="margin-top:10px" data-a="helped" data-i="${E(arg)}">Finished talking, let the bot reply again</button>`:''}`}
   if(kind==='spend'){const x=S.spend[arg]||{};h=X(arg?'Change expense':'Add expense')+`<form data-f="spend">${window.SpeechRecognition||window.webkitSpeechRecognition?'<button type="button" class="sun wide" id="mic" data-a="mic" style="margin-top:14px">Say it, like "vegetables 250"</button>':''}<label for="x-amt">Amount in rupees<input id="x-amt" inputmode="decimal" autocomplete="off" style="font-size:28px" value="${E(x.amt||'')}"></label><label for="x-what">What for<input id="x-what" maxlength="60" autocomplete="off" value="${E(x.what)}"></label><div class="chips">${['Vegetables','Groceries','Fish and meat','Gas','Packing','Delivery'].map(t=>`<button type="button" data-a="what" data-i="${t}">${t}</button>`).join('')}</div><label for="x-day">Day<input type="date" id="x-day" max="${dayOf(Date.now())}" value="${dayOf(x.at||Date.now())}"></label><p class="err" id="ferr" role="alert"></p><button class="go wide">Save expense</button>${arg?`<button type="button" class="plain red wide" data-a="delspend" data-i="${E(arg)}">Delete expense</button>`:''}</form>`}
   if(kind==='due')h=dueHtml(arg);
+  if(kind==='refund'){const o=S.orders[arg];h=X(`Cancel order ${E(o.no)}?`)+`<p style="margin:14px 0">Flat ${E(o.flat)}, ${E(o.name)}. ${o.pay==='later'?'They have not paid yet, so there is nothing to give back.':`They paid ${rs(o.total)}. You must give it back to them yourself. It will stay in Accounts until you mark it.`}</p><p>The customer is told automatically.</p><button class="red wide" style="margin-top:16px" data-a="refundyes" data-i="${E(arg)}">Yes, cancel this order</button><button class="wide" style="margin-top:10px" data-a="close">No, keep it</button>`}
   if(kind==='kitchen')h=X('To cook')+'<div id="kit"></div>';
   if(kind==='pin')h=X('Change PIN')+`<form data-f="pin"><label for="pin0">Old PIN<input type="password" id="pin0" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label><label for="pin3">New PIN<input type="password" id="pin3" inputmode="numeric" maxlength="${PL}" autocomplete="off"></label><p class="err" id="ferr" role="alert"></p><button class="go wide">Save new PIN</button></form>`;
   if(kind==='menupic')h=X("Today's menu")+`<img id="mpic" alt="Picture of today's menu" style="width:100%;border-radius:14px;margin-top:14px;min-height:240px;background:var(--field)">${dl?`<div class="acts"><button class="go" data-a="savemenu" data-i="jpg">Save picture</button><button class="go" data-a="savemenu" data-i="pdf">Save PDF</button></div>`:''}<p class="hint" style="margin-top:10px">Save it, then attach it in WhatsApp or put it in your status.</p>`;
@@ -2762,7 +2788,7 @@ function talk(){const b=$('tmsgs');if(b){b.innerHTML=bub(S.chats[sheet.arg]?.msg
 function cqty(){let t=0,n=0;for(const d of menu()){const q=cat[d.id]||0;n+=q;t+=q*d.price;if($('q-'+d.id))$('q-'+d.id).textContent=q}if($('csend')){$('csend').disabled=!n;$('csend').textContent=n?`Send order, ${rs(t+fee())}`:'Add dishes to your cart'}}
 function dupes(i,utr){
   const o=S.orders[i],all=orders().filter(x=>x.id!==i),w=[];
-  const h=o.shot&&all.find(x=>x.shot?.hash===o.shot.hash&&x.st!=='cancelled');if(h)w.push([1,`This same screenshot was already sent for order ${h.no} (${new Date(h.at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}).`]);
+  const h=o.shot&&all.find(x=>x.shot?.hash===o.shot.hash&&(x.st!=='cancelled'||x.refund));if(h)w.push([1,`This same screenshot was already sent for order ${h.no} (${new Date(h.at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}).`]);
   const u=utr&&all.find(x=>x.utr===utr);if(u)w.push([1,`This transaction number was already used for order ${u.no}, flat ${u.flat}.`]);
   const s=all.find(x=>['waiting','claimed'].includes(x.st)&&x.total===o.total);if(s)w.push([0,`Order ${s.no} from ${s.name} is also ${rs(o.total)}. Check the name in your UPI app.`]);
   return w;
@@ -2821,6 +2847,8 @@ const act={
   csend(){const it=menu().filter(d=>cat[d.id]).map(d=>({id:d.id,name:d.name,price:d.price,qty:cat[d.id]}));if(!it.length||!who)return;cat={};shut();bot(who,'My cart\n'+it.map(x=>`${x.qty} x ${x.name}`).join('\n'),{items:it})},
   verify(i,b){if(Date.now()-mvAt<700)return;const o=S.orders[i];if(!['waiting','claimed'].includes(o?.st)){toast('This order was already updated.');return}if(!b.dataset.s&&dupes(i,o.utr).some(x=>x[0]))return openSheet('check',i);mvAt=Date.now();if(sheet)shut();move(i,'paid',false,{pay:'upi'})},
   cash(i){shut();move(i,'paid',false,{pay:'cash'})},
+  refund(i){openSheet('refund',i)},refundyes(i){const o=S.orders[i];shut();move(i,'cancelled',false,{refund:o.pay!=='later'})},returned(i){const o={...S.orders[i]};put('orders',i,{...o,refunded:Date.now()});toast(`${rs(o.total)} given back.`,()=>put('orders',i,o))},
+  async helped(i){try{await LIVE.say({phone:i,done:true});LIVE.sync()}catch{return toast('Could not connect.')}shut()},
   later(i){shut();move(i,'paid',false,{pay:'later'})},
   nopay(i){if(Date.now()-mvAt<700)return;mvAt=Date.now();const o={...S.orders[i]};if(!['waiting','claimed'].includes(o.st))return;const c0=LIVE?null:S.chats[o.phone],n={...o,st:'waiting',said:false,shot:null,read:null,utr:''};put('orders',i,n);if(c0){const c=chatOf(o.phone);c.msgs.push({t:missing(n),at:Date.now(),b:[['Send payment screenshot','@shot'],['Cancel order','Cancel order']]});saveChat(c)}if(sheet)shut();toast('Marked as not received.',()=>{put('orders',i,o);if(c0)put('chats',o.phone,c0)},{id:i,...n,msg:missing(n)})},
   async savemenu(k){try{await dl.save({filename:k==='pdf'?'todays-menu.pdf':'todays-menu.jpg',data:await menuFile(k)})}catch{toast('The file was not saved. You can take a screenshot of the menu.')}},bill(i){openSheet('bill',i)},neworder(){cart={};openSheet('order')},dish(i){openSheet('dish',i)},person(i){openSheet('person',i)},who(){openSheet('who')},close:shut,
@@ -2860,7 +2888,7 @@ document.addEventListener('change',async e=>{
 });
 
 /* ---- accounts ---- */
-let per='day',off=0,loud=false,monthsC=null,wl=null;try{loud=localStorage.getItem('fk-loud')==='1'}catch{}if(LIVE)LIVE.loud=loud;
+let per='day',off=0,loud=false,monthsC=null,wl=null;try{loud=localStorage.getItem('fk-loud')==='1'}catch{}if(LIVE){LIVE.loud=loud;LIVE.net=ok=>note(ok?'':'No internet. New orders will show when it is back.')}
 const DAY=864e5,dn=s=>Date.parse(s+'T00:00:00Z'),ds=n=>new Date(n).toISOString().slice(0,10),fd=(n,o)=>new Date(n).toLocaleDateString('en-IN',{timeZone:'UTC',...o});
 function range(p=per,f=off){
   const T=dn(dayOf(Date.now())),D=new Date(T);let a=T+f*DAY,b=a,t;
@@ -2897,7 +2925,7 @@ V.money=()=>{
   const r=range(),b=books(r),pr=books(range(per,off-1)),d=debts(),top=plates(b.sold).slice(0,5),un=orders().filter(o=>['waiting','claimed'].includes(o.st)),diff=b.left-pr.left,tp=off===0?tips():[],old=LIVE&&dn(r.a)-DAY<Date.now()-118*DAY;
   return `<h2>Accounts</h2><button class="go wide addx" data-a="spend">Add expense</button><div class="seg">${[['day','Day'],['week','Week'],['month','Month']].map(([k,t])=>`<button data-a="per" data-i="${k}" aria-pressed="${per===k}">${t}</button>`).join('')}</div><div class="row pager"><button data-a="back" aria-label="Earlier" ${old?'disabled':''}>‹</button><b>${E(r.t)}</b><button data-a="fwd" aria-label="Later" ${off===0?'disabled':''}>›</button></div>
   <div class="sum"><p>${b.left<0?'You spent more than you got':'Money left after expenses'}</p><strong class="${b.left<0?'red':''}">${neg(b.left)}</strong>${off<0&&(pr.in||pr.out)?`<p class="hint">${diff===0?'Same as':rs(Math.abs(diff))+(diff>0?' more than':' less than')} the ${per} before</p>`:''}<dl><dt>Money in</dt><dd>${rs(b.in)}</dd><dt class="s">UPI</dt><dd class="s">${rs(b.upi)}</dd><dt class="s">Cash</dt><dd class="s">${rs(b.cash)}</dd><dt>Expenses</dt><dd>${rs(b.out)}</dd><dt>Orders</dt><dd>${b.sold.length}</dd></dl></div>
-  <div class="duo"><section><h2>To collect${d.length?`, ${rs(d.reduce((n,x)=>n+x.sum,0))}`:''}</h2>${d.map(x=>`<div class="item"><button class="t" data-a="due" data-i="${E(x.p)}"><h3>Flat ${E(x.flat)}, ${E(x.name)}</h3><span class="hint">${x.shot?'Screenshot received. ':''}${x.n} order${x.n>1?'s':''} not paid</span></button><button class="${x.shot?'sun':''}" data-a="due" data-i="${E(x.p)}">${rs(x.sum)}</button></div>`).join('')||'<p class="none">Nobody has a pay-later balance.</p>'}${un.length?`<p class="hint" style="margin-top:10px">${un.length} new order${un.length>1?'s are':' is'} also waiting for payment, ${rs(un.reduce((n,o)=>n+o.total,0))}.</p>`:''}</section>
+  <div class="duo">${orders().some(o=>o.refund&&!o.refunded&&o.st==='cancelled')?`<section><h2>To give back</h2>${orders().filter(o=>o.refund&&!o.refunded&&o.st==='cancelled').map(o=>`<div class="item"><div style="flex:1"><h3>Flat ${E(o.flat)}, ${E(o.name)}</h3><span class="hint">${rs(o.total)}, order ${E(o.no)}, ${E(oDay(o.at))}</span></div><button class="sun" data-a="returned" data-i="${E(o.id)}">Given back</button></div>`).join('')}</section>`:''}<section><h2>To collect${d.length?`, ${rs(d.reduce((n,x)=>n+x.sum,0))}`:''}</h2>${d.map(x=>`<div class="item"><button class="t" data-a="due" data-i="${E(x.p)}"><h3>Flat ${E(x.flat)}, ${E(x.name)}</h3><span class="hint">${x.shot?'Screenshot received. ':''}${x.n} order${x.n>1?'s':''} not paid</span></button><button class="${x.shot?'sun':''}" data-a="due" data-i="${E(x.p)}">${rs(x.sum)}</button></div>`).join('')||'<p class="none">Nobody has a pay-later balance.</p>'}${un.length?`<p class="hint" style="margin-top:10px">${un.length} new order${un.length>1?'s are':' is'} also waiting for payment, ${rs(un.reduce((n,o)=>n+o.total,0))}.</p>`:''}</section>
   ${per==='day'?'':bars(r,b)}
   ${top.length?`<section><h2>Best sellers</h2>${top.map(([n,q])=>`<div class="rank"><p><span>${E(n)}</span><b>${q}</b></p><i style="width:${q/top[0][1]*100}%"></i></div>`).join('')}</section>`:''}
   <section><h2>Expenses</h2>${b.spend.map(s=>`<div class="item"><button class="t" data-a="spend" data-i="${E(s.id)}"><h3>${E(s.what)}</h3><span class="hint">${E(oDay(s.at))}</span></button><b>${rs(s.amt)}</b></div>`).join('')||'<p class="none">No expenses added.</p>'}</section>
@@ -2941,6 +2969,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 document.addEventListener('click',()=>{if(loud){awake();try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch{}}},{once:true});
 function aloud(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=.95;speechSynthesis.speak(u)}catch{}}
 function hear(a,b){if(!loud)return;for(const i in b){const o=b[i],p=a[i];if(Date.now()-o.at<6e5&&!p&&['waiting','claimed'].includes(o.st))aloud(`New order from flat ${o.flat}. ${o.items.map(x=>x.qty+' '+x.name).join(', ')}.`);if(o.st==='claimed'&&(!p||p.shot?.id!==o.shot?.id||p.st!=='claimed'))aloud(`Payment screenshot from flat ${o.flat}.`)}}
+function hearHelp(a,b){if(loud)for(const p in b)if(b[p].help&&b[p].help!==a[p]?.help&&Date.now()-b[p].help<6e5)aloud(`${S.people[p]?`Flat ${S.people[p].flat}`:'A customer'} wants to talk to you.`)}
 function listen(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition,m=$('mic'),r=new R;r.lang='en-IN';m.disabled=true;m.textContent='Listening…';
   const end=t=>{if($('mic')){$('mic').disabled=false;$('mic').textContent='Say it again'}if(t&&$('ferr'))$('ferr').textContent=t};
