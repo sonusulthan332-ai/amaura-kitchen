@@ -1,0 +1,55 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "framework": null,
+ "buildCommand": null,
+ "installCommand": null,
+ "outputDirectory": ".",
+ "routes": [
+  {
+   "src": "/(.*)",
+   "headers": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY"
+   },
+   "continue": true
+  },
+  {
+   "src": "^/owner$",
+   "headers": {
+    "X-Robots-Tag": "noindex",
+    "Cache-Control": "no-cache"
+   },
+   "continue": true
+  },
+  {
+   "src": "^/owner/$|^/index\\.html$",
+   "status": 308,
+   "headers": {
+    "Location": "/owner"
+   }
+  },
+  {
+   "src": "^/(menu(\\.html)?/?)$",
+   "status": 308,
+   "headers": {
+    "Location": "/"
+   }
+  },
+  {
+   "src": "^/owner$",
+   "dest": "/index.html"
+  },
+  {
+   "src": "^/manifest\\.webmanifest$",
+   "dest": "/owner.webmanifest"
+  },
+  {
+   "src": "^/$",
+   "dest": "/menu.html"
+  },
+  {
+   "handle": "filesystem"
+  }
+ ]
+}
